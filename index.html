@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordPress Essentials 2026</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 1%;
+  color: #1a1a1a;
+}
+
+.container {
+  max-width: 100%;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.header {
+  background: linear-gradient(135deg, #21759b 0%, #1e3a8a 100%);
+  padding: 16px 1%;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 18px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.tabs {
+  display: flex;
+  background: #f8f9fa;
+  border-bottom: 2px solid #e5e7eb;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab {
+  flex: 1;
+  min-width: 80px;
+  padding: 12px 8px;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.tab.active {
+  color: #21759b;
+  background: #fff;
+  border-bottom-color: #21759b;
+}
+
+.content {
+  padding: 1%;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+}
+
+.section {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px 1%;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:active {
+  transform: scale(0.98);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+.card h3 {
+  font-size: 15px;
+  color: #21759b;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon {
+  font-size: 18px;
+}
+
+.card p, .card ul {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.card ul {
+  margin-left: 18px;
+  margin-top: 8px;
+}
+
+.card li {
+  margin-bottom: 6px;
+}
+
+.badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+.highlight {
+  background: #fef3c7;
+  padding: 10px 1%;
+  border-left: 4px solid #f59e0b;
+  border-radius: 6px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+code {
+  background: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #dc2626;
+  font-family: 'Courier New', monospace;
+}
+
+.footer {
+  background: #f8f9fa;
+  padding: 12px 1%;
+  text-align: center;
+  font-size: 11px;
+  color: #6b7280;
+  border-top: 1px solid #e5e7eb;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>🇵🇭 WordPress Essentials 2026</h1>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showSection('basics')">Basics</button>
+    <button class="tab" onclick="showSection('content')">Content</button>
+    <button class="tab" onclick="showSection('plugins')">Plugins</button>
+    <button class="tab" onclick="showSection('themes')">Themes</button>
+    <button class="tab" onclick="showSection('security')">Security</button>
+    <button class="tab" onclick="showSection('seo')">SEO</button>
+    <button class="tab" onclick="showSection('advanced')">Advanced</button>
+    <button class="tab" onclick="showSection('strategy')">Strategy</button>
+    <button class="tab" onclick="showSection('ecommerce')">eCommerce</button>
+    <button class="tab" onclick="showSection('marketing')">Marketing</button>
+    <button class="tab" onclick="showSection('users')">Users</button>
+    <button class="tab" onclick="showSection('performance')">Performance</button>
+    <button class="tab" onclick="showSection('monetization')">Money</button>
+    <button class="tab" onclick="showSection('filipino')">PH Guide</button>
+    <button class="tab" onclick="showSection('troubleshoot')">Fix Issues</button>
+    <button class="tab" onclick="showSection('accessibility')">A11y</button>
+    <button class="tab" onclick="showSection('legal')">Legal</button>
+  </div>
+
+  <div class="content">
+    <!-- Basics Section -->
+    <div id="basics" class="section active">
+      <div class="card">
+        <h3><span class="icon">🚀</span>Getting Started</h3>
+        <p>WordPress powers 43% of websites globally. Master these essentials for 2026.</p>
+        <ul>
+          <li><strong>Dashboard:</strong> wp-admin/ - your control center</li>
+          <li><strong>Posts vs Pages:</strong> Posts = blog entries, Pages = static content</li>
+          <li><strong>Media Library:</strong> Centralized file management</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">⚡</span>Quick Actions</h3>
+        <p><span class="badge">Dashboard</span> → Posts → Add New</p>
+        <p><span class="badge">Dashboard</span> → Pages → Add New</p>
+        <p><span class="badge">Dashboard</span> → Media → Add New</p>
+      </div>
+    </div>
+
+    <!-- Content Section -->
+    <div id="content" class="section">
+      <div class="card">
+        <h3><span class="icon">✍️</span>Creating Posts</h3>
+        <ul>
+          <li>Use <strong>Block Editor (Gutenberg)</strong> - default 2026</li>
+          <li>Add blocks: /paragraph, /image, /heading</li>
+          <li>Categories & Tags for organization</li>
+          <li>Set Featured Image for previews</li>
+          <li>Schedule posts or publish immediately</li>
+        </ul>
+        <div class="highlight">
+          💡 <strong>Tip:</strong> Use the "+" button or type "/" to add blocks quickly
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📄</span>Creating Pages</h3>
+        <ul>
+          <li>Select page template (Full Width, Sidebar, etc.)</li>
+          <li>Set as Homepage: Settings → Reading</li>
+          <li>Create navigation: Appearance → Menus</li>
+          <li>Parent pages for hierarchical structure</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🖼️</span>Media Management</h3>
+        <ul>
+          <li>Optimize images before upload (WebP format recommended)</li>
+          <li>Max size: 2MB per image for performance</li>
+          <li>Use descriptive filenames: <code>manila-sunset.jpg</code></li>
+          <li>Always add Alt Text for accessibility</li>
+          <li>Organize with Media Library folders</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Plugins Section -->
+    <div id="plugins" class="section">
+      <div class="card">
+        <h3><span class="icon">🔌</span>Installing Plugins</h3>
+        <p><span class="badge">Plugins</span> → Add New → Search → Install → Activate</p>
+        <div class="highlight">
+          ⚠️ <strong>Security:</strong> Only install plugins with 1M+ downloads & recent updates
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📊</span>Yoast SEO</h3>
+        <p><strong>Essential for Filipino businesses ranking on Google</strong></p>
+        <ul>
+          <li>Set Focus Keyphrase for each post/page</li>
+          <li>Optimize meta title & description</li>
+          <li>Check readability score (aim for green)</li>
+          <li>XML sitemap auto-generated</li>
+          <li>Breadcrumbs for better navigation</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">✉️</span>Contact Form 7</h3>
+        <ul>
+          <li>Create forms: Contact Form 7 → Add New</li>
+          <li>Copy shortcode: <code>[contact-form-7 id="123"]</code></li>
+          <li>Paste into any page or post</li>
+          <li>Customize fields: text, email, textarea, dropdown</li>
+          <li>Set email notifications to receive inquiries</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🛡️</span>Essential Plugins 2026</h3>
+        <p><span class="badge">Security</span> Wordfence / Sucuri</p>
+        <p><span class="badge">Backup</span> UpdraftPlus</p>
+        <p><span class="badge">Cache</span> WP Rocket / W3 Total Cache</p>
+        <p><span class="badge">Images</span> Smush / ShortPixel</p>
+      </div>
+    </div>
+
+    <!-- Themes Section -->
+    <div id="themes" class="section">
+      <div class="card">
+        <h3><span class="icon">🎨</span>Customizing Themes</h3>
+        <p><span class="badge">Appearance</span> → Themes → Customize</p>
+        <ul>
+          <li>Change colors, fonts, logo</li>
+          <li>Customize header & footer</li>
+          <li>Add widgets to sidebar</li>
+          <li>Set homepage layout</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🏗️</span>Elementor (Free/Pro)</h3>
+        <p><strong>Most popular page builder in PH</strong></p>
+        <ul>
+          <li>Drag-and-drop interface - no coding needed</li>
+          <li>Pre-built templates for quick setup</li>
+          <li>Mobile responsive automatically</li>
+          <li>Pro: Popup builder, theme builder, WooCommerce</li>
+        </ul>
+        <div class="highlight">
+          💡 Edit any page → Click "Edit with Elementor"
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">⚙️</span>Divi Builder</h3>
+        <ul>
+          <li>Visual builder with live editing</li>
+          <li>800+ pre-made designs</li>
+          <li>Split testing built-in</li>
+          <li>Global elements for consistent design</li>
+          <li>Excellent for business sites</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🌟</span>Popular Themes 2026</h3>
+        <p><span class="badge">Free</span> Astra, GeneratePress, Kadence</p>
+        <p><span class="badge">Premium</span> Divi, Avada, OceanWP</p>
+        <p><span class="badge">eCommerce</span> Flatsome, Storefront</p>
+      </div>
+    </div>
+
+    <!-- Security Section -->
+    <div id="security" class="section">
+      <div class="card">
+        <h3><span class="icon">🔄</span>Updates</h3>
+        <p><span class="badge">Dashboard</span> → Updates</p>
+        <ul>
+          <li>Update WordPress core immediately</li>
+          <li>Update plugins weekly</li>
+          <li>Update themes monthly</li>
+          <li>Enable auto-updates for minor releases</li>
+        </ul>
+        <div class="highlight">
+          ⚠️ Always backup before major updates!
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">💾</span>Backups</h3>
+        <p><strong>UpdraftPlus Setup:</strong></p>
+        <ul>
+          <li>Install & activate UpdraftPlus</li>
+          <li>Settings → Connect to Google Drive/Dropbox</li>
+          <li>Schedule: Daily database, Weekly files</li>
+          <li>Test restore on staging site first</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔐</span>Basic Security</h3>
+        <ul>
+          <li><strong>Strong passwords:</strong> 16+ chars, mixed case, symbols</li>
+          <li><strong>2FA:</strong> Install Google Authenticator plugin</li>
+          <li><strong>Limit login attempts:</strong> Wordfence / Limit Login Attempts</li>
+          <li><strong>Hide wp-admin:</strong> Change default login URL</li>
+          <li><strong>SSL Certificate:</strong> Force HTTPS (Let's Encrypt free)</li>
+          <li><strong>Disable file editing:</strong> Add to wp-config.php:</li>
+        </ul>
+        <code>define('DISALLOW_FILE_EDIT', true);</code>
+      </div>
+    </div>
+
+    <!-- SEO Section -->
+    <div id="seo" class="section">
+      <div class="card">
+        <h3><span class="icon">🎯</span>Meta Descriptions</h3>
+        <p>With Yoast SEO installed:</p>
+        <ul>
+          <li>Edit post/page → Scroll to Yoast SEO section</li>
+          <li>Write 150-160 character description</li>
+          <li>Include target keyword naturally</li>
+          <li>Make it compelling to increase clicks</li>
+        </ul>
+        <div class="highlight">
+          💡 <strong>Example:</strong> "Discover the best Filipino restaurants in Manila. From authentic adobo to modern fusion - complete guide 2026."
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🏷️</span>Alt Tags (Image SEO)</h3>
+        <ul>
+          <li>Upload image → Click image in Media Library</li>
+          <li>Add descriptive Alt Text</li>
+          <li>Include keywords when relevant</li>
+          <li><strong>Good:</strong> "Manila sunset over Makati skyline"</li>
+          <li><strong>Bad:</strong> "IMG_1234" or keyword stuffing</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔗</span>Permalinks</h3>
+        <p><span class="badge">Settings</span> → Permalinks</p>
+        <ul>
+          <li><strong>Recommended:</strong> Post name</li>
+          <li>URL structure: <code>yoursite.com/post-title</code></li>
+          <li>Keep URLs short & descriptive</li>
+          <li>Use hyphens, not underscores</li>
+          <li>Remove stop words (a, the, in, etc.)</li>
+        </ul>
+        <div class="highlight">
+          ✅ <strong>Good:</strong> /best-manila-restaurants-2026<br>
+          ❌ <strong>Bad:</strong> /the-10-best-restaurants-in-manila-city-for-2026
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📈</span>Additional SEO Tips</h3>
+        <ul>
+          <li><strong>Headings:</strong> One H1, multiple H2/H3 with keywords</li>
+          <li><strong>Internal links:</strong> Link to 2-3 related posts</li>
+          <li><strong>External links:</strong> Link to authoritative sources</li>
+          <li><strong>Mobile-first:</strong> Test on mobile devices</li>
+          <li><strong>Page speed:</strong> Aim for <3 second load time</li>
+          <li><strong>Schema markup:</strong> Use Yoast or Rank Math</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🇵🇭</span>Local SEO for PH</h3>
+        <ul>
+          <li>Add location keywords: "Manila", "Quezon City", "Cebu"</li>
+          <li>Set up Google Business Profile</li>
+          <li>Get listed in local directories</li>
+          <li>Encourage customer reviews</li>
+          <li>Create location-specific content</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Advanced Section -->
+    <div id="advanced" class="section">
+      <div class="card">
+        <h3><span class="icon">💻</span>Custom CSS</h3>
+        <p><span class="badge">Appearance</span> → Customize → Additional CSS</p>
+        <ul>
+          <li>Add custom styles without editing theme files</li>
+          <li>Preview changes live before publishing</li>
+          <li>Changes persist through theme updates</li>
+        </ul>
+        <div class="highlight">
+          💡 <strong>Example:</strong> Change button color<br>
+          <code>.button { background: #e74c3c; }</code>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔧</span>Code Snippets Plugin</h3>
+        <p><strong>Safer than editing functions.php</strong></p>
+        <ul>
+          <li>Install "Code Snippets" plugin</li>
+          <li>Add PHP code without theme dependency</li>
+          <li>Enable/disable snippets easily</li>
+          <li>Export/import snippets between sites</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">👶</span>Child Themes</h3>
+        <p><strong>Why:</strong> Customize parent theme without losing changes on updates</p>
+        <ul>
+          <li>Create folder: <code>wp-content/themes/parent-child</code></li>
+          <li>Create <code>style.css</code> with theme header</li>
+          <li>Create <code>functions.php</code> to enqueue parent styles</li>
+          <li>Activate child theme in Appearance → Themes</li>
+        </ul>
+        <div class="highlight">
+          ⚠️ Or use plugin: "Child Theme Configurator" for automatic setup
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🗄️</span>Database Optimization</h3>
+        <p><strong>WP-Optimize plugin:</strong></p>
+        <ul>
+          <li>Clean post revisions (keep last 3-5)</li>
+          <li>Remove spam comments & trashed items</li>
+          <li>Optimize database tables weekly</li>
+          <li>Schedule automatic cleanups</li>
+        </ul>
+        <p><strong>Manual:</strong> phpMyAdmin → wp_posts → Optimize table</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔌</span>PHP/MySQL Basics</h3>
+        <ul>
+          <li><strong>Check PHP version:</strong> Tools → Site Health</li>
+          <li><strong>Recommended:</strong> PHP 8.1+ for 2026</li>
+          <li><strong>Update PHP:</strong> Contact hosting (HostGator PH, Hostinger)</li>
+          <li><strong>Database:</strong> Access via cPanel → phpMyAdmin</li>
+          <li><strong>Backup DB:</strong> Export before any changes</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🚚</span>Site Migration</h3>
+        <p><strong>Method 1: All-in-One WP Migration</strong></p>
+        <ul>
+          <li>Install plugin on both sites</li>
+          <li>Old site: Export → Download file</li>
+          <li>New site: Import → Upload file</li>
+          <li>Update URLs automatically</li>
+        </ul>
+        <p><strong>Method 2: Manual</strong></p>
+        <ul>
+          <li>Backup files via FTP/cPanel</li>
+          <li>Export database via phpMyAdmin</li>
+          <li>Upload to new host</li>
+          <li>Update wp-config.php database details</li>
+          <li>Search-replace old URL using Better Search Replace plugin</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🌐</span>Multisite Setup</h3>
+        <p><strong>Run multiple sites from one WordPress install</strong></p>
+        <ul>
+          <li>Edit wp-config.php: <code>define('WP_ALLOW_MULTISITE', true);</code></li>
+          <li>Tools → Network Setup</li>
+          <li>Choose subdomain or subdirectory</li>
+          <li>Follow instructions to update wp-config & .htaccess</li>
+          <li>Access network admin: wp-admin/network/</li>
+        </ul>
+        <div class="highlight">
+          ⚠️ <strong>Warning:</strong> Backup first! Multisite changes core structure
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Strategy Section -->
+    <div id="strategy" class="section">
+      <div class="card">
+        <h3><span class="icon">📅</span>Content Calendar</h3>
+        <p><strong>Editorial Calendar plugin or Google Sheets</strong></p>
+        <ul>
+          <li>Plan 4-8 posts per month minimum</li>
+          <li>Mix content types: how-to, listicles, case studies</li>
+          <li>Schedule for peak times (PH: 11AM, 7PM)</li>
+          <li>Track trending topics in your niche</li>
+          <li>Repurpose old content quarterly</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔍</span>Keyword Research Tools</h3>
+        <p><span class="badge">Free</span> Google Keyword Planner, Ubersuggest, AnswerThePublic</p>
+        <p><span class="badge">Premium</span> Ahrefs, SEMrush, Mangools</p>
+        <ul>
+          <li><strong>Target:</strong> Long-tail keywords (3-5 words)</li>
+          <li><strong>Focus PH:</strong> Add location modifiers</li>
+          <li><strong>Check volume:</strong> 100-1000/month sweet spot</li>
+          <li><strong>Analyze competition:</strong> Target low-competition terms first</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">✏️</span>Content Writing Best Practices</h3>
+        <ul>
+          <li><strong>Hook:</strong> Engaging first sentence/paragraph</li>
+          <li><strong>Structure:</strong> Short paragraphs (2-3 sentences)</li>
+          <li><strong>Subheadings:</strong> H2/H3 every 300 words</li>
+          <li><strong>Lists/bullets:</strong> Improve scannability</li>
+          <li><strong>Images:</strong> One every 300-500 words</li>
+          <li><strong>CTA:</strong> Clear call-to-action at end</li>
+          <li><strong>Word count:</strong> 1500+ for SEO authority</li>
+          <li><strong>Tone:</strong> Conversational, avoid jargon</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🎨</span>Image Editing/Canva</h3>
+        <p><strong>Canva.com - Free design tool</strong></p>
+        <ul>
+          <li>Featured images: 1200x630px (Facebook optimal)</li>
+          <li>Blog headers: 1920x1080px</li>
+          <li>Social media: Use Canva templates</li>
+          <li>Brand consistency: Save brand colors/fonts</li>
+          <li>Download as WebP or JPG (compressed)</li>
+        </ul>
+        <p><strong>Quick edits:</strong> Photopea.com (free Photoshop alternative)</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🎥</span>Video Embedding</h3>
+        <p><strong>YouTube:</strong></p>
+        <ul>
+          <li>Copy video URL → Paste directly into editor</li>
+          <li>Auto-embeds with responsive player</li>
+          <li>Or use: /youtube block</li>
+        </ul>
+        <p><strong>Facebook:</strong></p>
+        <ul>
+          <li>Get embed code from video → Share</li>
+          <li>Add Custom HTML block</li>
+          <li>Paste embed code</li>
+        </ul>
+        <div class="highlight">
+          💡 <strong>Tip:</strong> Use lazy loading for videos to improve page speed
+        </div>
+      </div>
+    </div>
+
+    <!-- eCommerce Section -->
+    <div id="ecommerce" class="section">
+      <div class="card">
+        <h3><span class="icon">🛒</span>WooCommerce Setup</h3>
+        <p><span class="badge">Plugins</span> → Add WooCommerce → Install → Setup Wizard</p>
+        <ul>
+          <li><strong>Step 1:</strong> Store details (PH location, currency PHP)</li>
+          <li><strong>Step 2:</strong> Industry & product types</li>
+          <li><strong>Step 3:</strong> Business details</li>
+          <li><strong>Step 4:</strong> Choose theme (Storefront free)</li>
+          <li><strong>Step 5:</strong> Connect payment gateways</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">💳</span>Payment Gateways (PH)</h3>
+        <p><span class="badge">Popular</span> PayMongo, GCash, PayPal, Maya (PayMaya)</p>
+        <p><strong>PayMongo Setup:</strong></p>
+        <ul>
+          <li>Register at paymongo.com</li>
+          <li>Install "PayMongo for WooCommerce" plugin</li>
+          <li>Get API keys from PayMongo dashboard</li>
+          <li>WooCommerce → Settings → Payments</li>
+          <li>Enable GCash, GrabPay, cards</li>
+          <li>Test mode first before going live</li>
+        </ul>
+        <div class="highlight">
+          💰 <strong>Fees:</strong> PayMongo 2.9% + ₱15 per transaction
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📦</span>Product Management</h3>
+        <p><strong>Adding Products:</strong></p>
+        <ul>
+          <li>Products → Add New</li>
+          <li>Add title, description, short description</li>
+          <li>Set regular & sale price</li>
+          <li>Manage stock (enable stock management)</li>
+          <li>Add product images (8-10 photos)</li>
+          <li>Set categories & tags</li>
+          <li>Publish or save draft</li>
+        </ul>
+        <p><strong>Product Types:</strong> Simple, Variable, Grouped, External</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🚚</span>Shipping Zones (Philippines)</h3>
+        <p><span class="badge">WooCommerce</span> → Settings → Shipping</p>
+        <ul>
+          <li><strong>Metro Manila:</strong> Flat rate ₱50-150</li>
+          <li><strong>Luzon:</strong> ₱150-250</li>
+          <li><strong>Visayas:</strong> ₱200-300</li>
+          <li><strong>Mindanao:</strong> ₱250-350</li>
+          <li><strong>Free shipping:</strong> Set minimum order (₱1000+)</li>
+        </ul>
+        <p><strong>Couriers:</strong> Integrate LBC, J&T, Ninja Van via plugins</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📋</span>Order Management</h3>
+        <ul>
+          <li><strong>View orders:</strong> WooCommerce → Orders</li>
+          <li><strong>Order status:</strong> Pending, Processing, Completed</li>
+          <li><strong>Process order:</strong> Change status → add tracking</li>
+          <li><strong>Email notifications:</strong> Auto-sent to customers</li>
+          <li><strong>Refunds:</strong> Order → Refund button</li>
+          <li><strong>Reports:</strong> Analytics → Revenue, top products</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Marketing Section -->
+    <div id="marketing" class="section">
+      <div class="card">
+        <h3><span class="icon">📧</span>Email Marketing (Mailchimp)</h3>
+        <p><strong>Integration Steps:</strong></p>
+        <ul>
+          <li>Create free Mailchimp account</li>
+          <li>Install "MC4WP: Mailchimp for WordPress" plugin</li>
+          <li>Get API key from Mailchimp</li>
+          <li>Connect plugin → Select list</li>
+          <li>Add signup form via widget/shortcode</li>
+        </ul>
+        <div class="highlight">
+          💡 <strong>Free:</strong> Up to 500 subscribers, 1000 emails/month
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📱</span>Social Media Integration</h3>
+        <p><strong>Auto-post to Facebook/Twitter:</strong></p>
+        <ul>
+          <li>Install "Jetpack" or "Blog2Social" plugin</li>
+          <li>Connect social accounts</li>
+          <li>Auto-share new posts on publish</li>
+          <li>Customize message per platform</li>
+        </ul>
+        <p><strong>Social sharing buttons:</strong> AddToAny, Social Warfare</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📊</span>Google Analytics Setup</h3>
+        <ul>
+          <li>Create account at analytics.google.com</li>
+          <li>Get Tracking ID (G-XXXXXXXXXX for GA4)</li>
+          <li><strong>Method 1:</strong> Insert Headers & Footers plugin</li>
+          <li><strong>Method 2:</strong> MonsterInsights plugin (easier)</li>
+          <li>Verify tracking in Real-Time reports</li>
+          <li>Track: visitors, pageviews, bounce rate, conversions</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📘</span>Facebook Pixel Tracking</h3>
+        <p><strong>For Facebook Ads & retargeting:</strong></p>
+        <ul>
+          <li>Get Pixel ID from Facebook Events Manager</li>
+          <li>Install "PixelYourSite" plugin</li>
+          <li>Add Pixel ID in plugin settings</li>
+          <li>Track: PageView, AddToCart, Purchase events</li>
+          <li>Create custom audiences for retargeting</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🎯</span>Lead Generation Forms</h3>
+        <p><strong>Beyond Contact Form 7:</strong></p>
+        <ul>
+          <li><strong>WPForms:</strong> Drag-drop builder, templates</li>
+          <li><strong>Gravity Forms:</strong> Advanced conditional logic</li>
+          <li><strong>Popup:</strong> OptinMonster, Popup Maker</li>
+          <li><strong>Exit intent:</strong> Capture leaving visitors</li>
+          <li><strong>Lead magnets:</strong> Offer ebooks, discounts</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- User Management Section -->
+    <div id="users" class="section">
+      <div class="card">
+        <h3><span class="icon">👥</span>User Roles & Permissions</h3>
+        <p><strong>Default WordPress roles:</strong></p>
+        <ul>
+          <li><strong>Administrator:</strong> Full control (you)</li>
+          <li><strong>Editor:</strong> Manage all posts/pages</li>
+          <li><strong>Author:</strong> Create & publish own posts</li>
+          <li><strong>Contributor:</strong> Write posts, can't publish</li>
+          <li><strong>Subscriber:</strong> Only manage profile</li>
+        </ul>
+        <p><span class="badge">Users</span> → Add New → Select role</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔐</span>Member Registration</h3>
+        <p><strong>Enable registration:</strong></p>
+        <ul>
+          <li>Settings → General → Membership</li>
+          <li>Check "Anyone can register"</li>
+          <li>Set default role (usually Subscriber)</li>
+          <li>Registration page: wp-login.php?action=register</li>
+        </ul>
+        <p><strong>Better solution:</strong> ProfilePress, Ultimate Member plugins</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">✍️</span>Author Management</h3>
+        <p><strong>For multi-author blogs:</strong></p>
+        <ul>
+          <li>Create Author/Editor accounts</li>
+          <li>Set author bios: Users → Edit user profile</li>
+          <li>Display author box: Theme settings or plugin</li>
+          <li>Author pages: Auto-created at /author/username/</li>
+          <li><strong>PublishPress:</strong> Editorial workflow plugin</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📝</span>Guest Posting Workflow</h3>
+        <ul>
+          <li>Create Contributor accounts for guests</li>
+          <li>They write → submit for review</li>
+          <li>You review → publish or send back</li>
+          <li><strong>WP User Frontend:</strong> Frontend submission forms</li>
+          <li>Set guidelines: word count, formatting, images</li>
+          <li>Credit: Add author bio or byline</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🛡️</span>Custom User Roles</h3>
+        <p><strong>User Role Editor plugin:</strong></p>
+        <ul>
+          <li>Create custom roles (e.g., "Shop Manager")</li>
+          <li>Fine-tune capabilities per role</li>
+          <li>Restrict access to specific pages/posts</li>
+          <li>Control menu visibility by role</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Performance Section -->
+    <div id="performance" class="section">
+      <div class="card">
+        <h3><span class="icon">🚀</span>CDN Setup (Cloudflare)</h3>
+        <p><strong>Free & Essential for PH sites</strong></p>
+        <ul>
+          <li>Register free account at cloudflare.com</li>
+          <li>Add your domain → Copy nameservers</li>
+          <li>Update nameservers at domain registrar</li>
+          <li>Enable "Auto Minify" (CSS, JS, HTML)</li>
+          <li>Set caching level to Standard</li>
+          <li>Enable "Always Online" backup</li>
+          <li><strong>Result:</strong> 40-60% faster load times globally</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🖼️</span>Image Lazy Loading</h3>
+        <p><strong>Built-in since WP 5.5+</strong></p>
+        <ul>
+          <li>Automatically enabled for new uploads</li>
+          <li>Images load only when scrolling near them</li>
+          <li><strong>Boost:</strong> a3 Lazy Load plugin for iframes/videos</li>
+          <li>Exclude above-the-fold images from lazy loading</li>
+        </ul>
+        <div class="highlight">
+          💡 <strong>Tip:</strong> Use WebP format + lazy loading = 70% faster images
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🗑️</span>Database Cleanup</h3>
+        <p><strong>WP-Optimize plugin (free):</strong></p>
+        <ul>
+          <li><strong>Auto-clean weekly:</strong> Revisions, drafts, spam</li>
+          <li><strong>Post revisions:</strong> Limit to 3-5 max</li>
+          <li><strong>Transients:</strong> Delete expired options</li>
+          <li><strong>Tables:</strong> Optimize all tables monthly</li>
+        </ul>
+        <p><strong>Manual limit revisions:</strong> Add to wp-config.php</p>
+        <code>define('WP_POST_REVISIONS', 3);</code>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">⚡</span>Caching Strategies</h3>
+        <p><strong>Page Caching (Choose one):</strong></p>
+        <ul>
+          <li><strong>WP Rocket:</strong> Premium, easiest ($49/year)</li>
+          <li><strong>W3 Total Cache:</strong> Free, powerful, complex</li>
+          <li><strong>WP Super Cache:</strong> Free, simple setup</li>
+          <li><strong>LiteSpeed Cache:</strong> Free, if host uses LiteSpeed</li>
+        </ul>
+        <p><strong>Must enable:</strong> Page cache, browser cache, GZIP</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔧</span>PHP Version Optimization</h3>
+        <ul>
+          <li><strong>Check current:</strong> Tools → Site Health</li>
+          <li><strong>2026 Minimum:</strong> PHP 8.1</li>
+          <li><strong>Recommended:</strong> PHP 8.2 or 8.3</li>
+          <li><strong>Upgrade:</strong> Contact host support or cPanel</li>
+          <li><strong>Speed gain:</strong> 20-30% faster with PHP 8.2+</li>
+        </ul>
+        <div class="highlight">
+          ⚠️ Test compatibility first on staging site
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📊</span>Performance Testing Tools</h3>
+        <p><span class="badge">Speed</span> Google PageSpeed Insights, GTmetrix</p>
+        <p><span class="badge">Mobile</span> Google Mobile-Friendly Test</p>
+        <p><span class="badge">Core Web Vitals</span> Largest Contentful Paint (LCP), First Input Delay (FID), Cumulative Layout Shift (CLS)</p>
+        <ul>
+          <li><strong>Target:</strong> LCP under 2.5s</li>
+          <li><strong>Target:</strong> FID under 100ms</li>
+          <li><strong>Target:</strong> CLS under 0.1</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Monetization Section -->
+    <div id="monetization" class="section">
+      <div class="card">
+        <h3><span class="icon">💰</span>Google AdSense Setup</h3>
+        <p><strong>Requirements:</strong> 6+ months old, quality content, traffic</p>
+        <ul>
+          <li>Apply at adsense.google.com</li>
+          <li>Add AdSense code to header (plugin: Site Kit by Google)</li>
+          <li>Wait for approval (1-2 weeks)</li>
+          <li>Create ad units → Place on site</li>
+          <li><strong>Plugins:</strong> Ad Inserter, Advanced Ads</li>
+        </ul>
+        <div class="highlight">
+          💡 <strong>PH Earnings:</strong> ₱0.50-₱5 per click avg, ₱500-₱5000/month with 10k visitors
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔗</span>Affiliate Links Management</h3>
+        <p><strong>Popular PH Programs:</strong></p>
+        <ul>
+          <li><strong>Lazada:</strong> 3-8% commission</li>
+          <li><strong>Shopee:</strong> 5-10% commission</li>
+          <li><strong>Amazon Associates:</strong> 1-10% commission</li>
+          <li><strong>ShareASale:</strong> Various merchants</li>
+        </ul>
+        <p><strong>Pretty Links plugin:</strong></p>
+        <ul>
+          <li>Shorten ugly affiliate links</li>
+          <li>Track clicks & conversions</li>
+          <li>Example: yoursite.com/go/product → affiliate link</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📢</span>Sponsored Content Guidelines</h3>
+        <ul>
+          <li><strong>Disclosure:</strong> Always label as "Sponsored" or "Ad"</li>
+          <li><strong>Rates:</strong> ₱3000-₱15000 per post (based on traffic)</li>
+          <li><strong>Contract:</strong> Set deliverables, timeline, payment terms</li>
+          <li><strong>SEO:</strong> Use <code>rel="nofollow sponsored"</code> on paid links</li>
+          <li><strong>Quality:</strong> Only promote products you trust</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📚</span>Digital Product Sales</h3>
+        <p><strong>Easy Digital Downloads plugin:</strong></p>
+        <ul>
+          <li>Sell: eBooks, courses, templates, photos, music</li>
+          <li>Automatic delivery after payment</li>
+          <li>Integrates with PayMongo/PayPal</li>
+          <li>Download tracking & licenses</li>
+        </ul>
+        <p><strong>Popular:</strong> Tagalog eBooks, Canva templates, presets</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🎓</span>Online Courses (LearnDash/LifterLMS)</h3>
+        <ul>
+          <li><strong>LearnDash:</strong> Premium LMS plugin</li>
+          <li>Create video courses with lessons/quizzes</li>
+          <li>Drip content scheduling</li>
+          <li>Certificates & badges</li>
+          <li><strong>Pricing:</strong> One-time, subscription, payment plans</li>
+        </ul>
+        <div class="highlight">
+          💰 <strong>PH Market:</strong> Online courses ₱999-₱9999, huge demand
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">👤</span>Membership Sites</h3>
+        <p><strong>Restrict content to paying members:</strong></p>
+        <ul>
+          <li><strong>MemberPress:</strong> Premium, all-in-one</li>
+          <li><strong>Paid Memberships Pro:</strong> Free core plugin</li>
+          <li>Create membership levels (Basic, Premium, VIP)</li>
+          <li>Recurring billing monthly/yearly</li>
+          <li>Exclusive content for each tier</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Filipino-Specific Section -->
+    <div id="filipino" class="section">
+      <div class="card">
+        <h3><span class="icon">🇵🇭</span>Tagalog Plugins</h3>
+        <ul>
+          <li><strong>TranslatePress:</strong> Multi-language site (English/Tagalog)</li>
+          <li><strong>GTranslate:</strong> Auto-translate via Google</li>
+          <li><strong>WPML:</strong> Premium translation management</li>
+          <li>Set Tagalog as site language: Settings → General</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🏢</span>PH Web Hosting Comparison 2026</h3>
+        <p><span class="badge">Budget</span> <strong>Hostinger PH</strong> - ₱99/month, good speed, 24/7 support</p>
+        <p><span class="badge">Mid-range</span> <strong>HostGator PH</strong> - ₱200/month, reliable, free SSL</p>
+        <p><span class="badge">Premium</span> <strong>Cloudways</strong> - ₱500+/month, managed cloud, fastest</p>
+        <p><span class="badge">Local</span> <strong>WebhostingPH</strong> - ₱150/month, PH data center</p>
+        <div class="highlight">
+          💡 <strong>Must-have:</strong> SSD storage, free SSL, PHP 8.1+, daily backups
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">💳</span>Local Payment Solutions</h3>
+        <p><strong>Best for Filipino customers:</strong></p>
+        <ul>
+          <li><strong>PayMongo:</strong> GCash, GrabPay, cards - 2.9% + ₱15</li>
+          <li><strong>Maya Business:</strong> QR, e-wallet, cards - 2.5%</li>
+          <li><strong>Xendit:</strong> Multi-payment gateway - 2.9%</li>
+          <li><strong>DragonPay:</strong> Over-the-counter, banks - 3.5%</li>
+          <li><strong>Coins.ph:</strong> Crypto + e-wallet - varies</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📱</span>PH Social Media Integration</h3>
+        <ul>
+          <li><strong>Facebook:</strong> #1 platform in PH, optimize for FB sharing</li>
+          <li><strong>Viber:</strong> Add share button via Social Warfare</li>
+          <li><strong>Messenger:</strong> Customer Chat plugin by Meta</li>
+          <li><strong>TikTok:</strong> Embed videos for younger audience</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📜</span>PH Business Compliance</h3>
+        <p><strong>Required pages:</strong></p>
+        <ul>
+          <li><strong>Privacy Policy:</strong> GDPR + Data Privacy Act 2012</li>
+          <li><strong>Terms & Conditions:</strong> Service terms, refund policy</li>
+          <li><strong>About Us:</strong> Business info, contact details</li>
+          <li><strong>DTI/SEC:</strong> Display permit number if required</li>
+        </ul>
+        <div class="highlight">
+          ⚠️ <strong>eCommerce:</strong> DTI registration required for online selling
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔍</span>PH-Specific SEO Tips</h3>
+        <ul>
+          <li><strong>Target Taglish:</strong> Mix English/Tagalog keywords naturally</li>
+          <li><strong>Local citations:</strong> List on Yehey, Citypages.ph</li>
+          <li><strong>Google Business:</strong> Must-have for local businesses</li>
+          <li><strong>Reviews:</strong> Encourage Facebook/Google reviews</li>
+          <li><strong>Content:</strong> Write about PH-specific topics, trends</li>
+          <li><strong>Mobile-first:</strong> 80%+ PH users browse on mobile</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">💬</span>Filipino Community Plugins</h3>
+        <ul>
+          <li><strong>bbPress:</strong> Add forums to your site</li>
+          <li><strong>BuddyPress:</strong> Create social network features</li>
+          <li><strong>PeepSo:</strong> Premium social community plugin</li>
+          <li>Build: Recipe sharing, local marketplace, classifieds</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📞</span>PH Customer Support Options</h3>
+        <ul>
+          <li><strong>Live Chat:</strong> Tawk.to (free), LiveChat, Zendesk</li>
+          <li><strong>WhatsApp:</strong> WhatsApp Chat plugin</li>
+          <li><strong>Viber:</strong> Add contact button</li>
+          <li><strong>Messenger:</strong> Facebook Messenger integration</li>
+          <li><strong>SMS:</strong> Semaphore, Movider for notifications</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Troubleshooting Section -->
+    <div id="troubleshoot" class="section">
+      <div class="card">
+        <h3><span class="icon">🚨</span>Common WordPress Errors</h3>
+        <p><strong>Error establishing database connection</strong></p>
+        <ul>
+          <li>Check wp-config.php database credentials</li>
+          <li>Verify MySQL server is running</li>
+          <li>Contact hosting if database is down</li>
+          <li>Repair database: Add to wp-config.php</li>
+        </ul>
+        <code>define('WP_ALLOW_REPAIR', true);</code>
+        <p>Visit: yoursite.com/wp-admin/maint/repair.php</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">⚪</span>White Screen of Death (WSOD)</h3>
+        <p><strong>Blank white page with no error message</strong></p>
+        <ul>
+          <li><strong>Step 1:</strong> Enable debug mode in wp-config.php</li>
+        </ul>
+        <code>define('WP_DEBUG', true);</code>
+        <ul>
+          <li><strong>Step 2:</strong> Deactivate all plugins via FTP/cPanel</li>
+          <li>Rename /wp-content/plugins/ to /plugins-old/</li>
+          <li>If fixed, reactivate plugins one by one</li>
+          <li><strong>Step 3:</strong> Switch to default theme</li>
+          <li>Rename active theme folder</li>
+          <li><strong>Step 4:</strong> Increase memory limit</li>
+        </ul>
+        <code>define('WP_MEMORY_LIMIT', '256M');</code>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔌</span>Plugin Conflicts Resolution</h3>
+        <ul>
+          <li><strong>Symptoms:</strong> Site crash, features broken, slow load</li>
+          <li><strong>Test:</strong> Deactivate all plugins → reactivate one by one</li>
+          <li><strong>Common conflicts:</strong> Multiple caching plugins, SEO plugins</li>
+          <li><strong>Solution:</strong> Remove conflicting plugin or find alternative</li>
+          <li><strong>Prevention:</strong> Read compatibility notes before installing</li>
+        </ul>
+        <div class="highlight">
+          💡 Use "Health Check & Troubleshooting" plugin for safe testing
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔗</span>404 Error Fixes</h3>
+        <p><strong>Pages show "404 Not Found"</strong></p>
+        <ul>
+          <li><strong>Quick fix:</strong> Settings → Permalinks → Save Changes</li>
+          <li>This regenerates .htaccess file</li>
+          <li><strong>Manual:</strong> Check .htaccess file exists in root</li>
+          <li><strong>If missing:</strong> Create with default WordPress rules</li>
+          <li><strong>Plugin:</strong> Redirection plugin for 301 redirects</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">💾</span>Memory Limit Issues</h3>
+        <p><strong>Error: "Allowed memory size exhausted"</strong></p>
+        <ul>
+          <li><strong>Method 1:</strong> wp-config.php</li>
+        </ul>
+        <code>define('WP_MEMORY_LIMIT', '256M');</code>
+        <ul>
+          <li><strong>Method 2:</strong> .htaccess</li>
+        </ul>
+        <code>php_value memory_limit 256M</code>
+        <ul>
+          <li><strong>Method 3:</strong> Contact hosting support</li>
+          <li><strong>Check current:</strong> Site Health → Info → Server</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔐</span>Locked Out of wp-admin</h3>
+        <ul>
+          <li><strong>Forgot password:</strong> Use "Lost your password?" link</li>
+          <li><strong>Email not working:</strong> Reset via phpMyAdmin</li>
+          <li>wp_users table → Edit your user → Change password (MD5 hash)</li>
+          <li><strong>Security plugin lockout:</strong> Rename plugin folder via FTP</li>
+          <li><strong>Emergency:</strong> Create new admin via database</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🖼️</span>Image Upload Issues</h3>
+        <ul>
+          <li><strong>Check:</strong> wp-content/uploads/ folder permissions (755)</li>
+          <li><strong>File size:</strong> Increase upload_max_filesize in php.ini</li>
+          <li><strong>Timeout:</strong> Increase max_execution_time to 300</li>
+          <li><strong>Plugin:</strong> "Increase Maximum Upload File Size"</li>
+          <li><strong>Temp fix:</strong> Use smaller images or compress first</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📧</span>Email Not Sending</h3>
+        <ul>
+          <li><strong>Issue:</strong> WordPress uses PHP mail() which often fails</li>
+          <li><strong>Solution:</strong> Install WP Mail SMTP plugin</li>
+          <li>Connect Gmail, SendGrid, or Mailgun</li>
+          <li><strong>Free option:</strong> Gmail SMTP (up to 500 emails/day)</li>
+          <li><strong>Test:</strong> Send test email via plugin</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔧</span>Maintenance Mode Stuck</h3>
+        <p><strong>Site stuck showing "Briefly unavailable for scheduled maintenance"</strong></p>
+        <ul>
+          <li>Connect via FTP or cPanel File Manager</li>
+          <li>Delete .maintenance file in root directory</li>
+          <li>Refresh site - should work immediately</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Accessibility Section -->
+    <div id="accessibility" class="section">
+      <div class="card">
+        <h3><span class="icon">♿</span>WCAG Compliance Basics</h3>
+        <p><strong>Web Content Accessibility Guidelines</strong></p>
+        <ul>
+          <li><strong>Level A:</strong> Minimum accessibility (legal requirement)</li>
+          <li><strong>Level AA:</strong> Recommended standard (target this)</li>
+          <li><strong>Level AAA:</strong> Highest level (optional)</li>
+          <li><strong>Why:</strong> 15% global population has disabilities</li>
+          <li><strong>Bonus:</strong> Better SEO, larger audience reach</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🎤</span>Screen Reader Optimization</h3>
+        <ul>
+          <li><strong>Semantic HTML:</strong> Use proper heading hierarchy (H1→H2→H3)</li>
+          <li><strong>Skip links:</strong> Add "Skip to content" for navigation bypass</li>
+          <li><strong>ARIA labels:</strong> Describe interactive elements</li>
+          <li><strong>Link text:</strong> Avoid "click here" - use descriptive text</li>
+          <li><strong>Test:</strong> NVDA (Windows free) or VoiceOver (Mac/iOS)</li>
+        </ul>
+        <div class="highlight">
+          💡 <strong>Plugin:</strong> WP Accessibility Helper for quick fixes
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">⌨️</span>Keyboard Navigation</h3>
+        <ul>
+          <li><strong>Test:</strong> Navigate site using only Tab, Enter, Arrows</li>
+          <li><strong>Focus visible:</strong> Highlight should show on focused elements</li>
+          <li><strong>Tab order:</strong> Logical flow top-to-bottom, left-to-right</li>
+          <li><strong>Modals:</strong> Focus trap inside popups</li>
+          <li><strong>Skip menus:</strong> Allow jumping to main content</li>
+        </ul>
+        <code>/* CSS */ :focus { outline: 2px solid #0073aa; }</code>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🎨</span>Color Contrast Checkers</h3>
+        <p><strong>WCAG requires minimum contrast ratios:</strong></p>
+        <ul>
+          <li><strong>Normal text:</strong> 4.5:1 ratio (AA) or 7:1 (AAA)</li>
+          <li><strong>Large text:</strong> 3:1 ratio (AA) or 4.5:1 (AAA)</li>
+          <li><strong>Tools:</strong> WebAIM Contrast Checker, Stark plugin</li>
+          <li><strong>Common fix:</strong> Darken light gray text on white</li>
+          <li><strong>Don't rely on color alone:</strong> Use icons + text labels</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🖼️</span>Alt Text Best Practices</h3>
+        <ul>
+          <li><strong>Descriptive:</strong> "Woman typing on laptop in coffee shop"</li>
+          <li><strong>Not:</strong> "image123.jpg" or empty</li>
+          <li><strong>Decorative images:</strong> Leave alt text empty (alt="")</li>
+          <li><strong>Complex images:</strong> Provide detailed description nearby</li>
+          <li><strong>CTA buttons:</strong> Describe action: "Download free guide"</li>
+          <li><strong>Limit:</strong> 125 characters or less</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📝</span>Accessible Forms</h3>
+        <ul>
+          <li><strong>Labels:</strong> Every input needs visible <code>&lt;label&gt;</code></li>
+          <li><strong>Required fields:</strong> Mark with asterisk + "required" text</li>
+          <li><strong>Error messages:</strong> Clear, specific, near the field</li>
+          <li><strong>Placeholders:</strong> Don't use as labels (disappear on focus)</li>
+          <li><strong>Group:</strong> Use <code>&lt;fieldset&gt;</code> for radio/checkbox groups</li>
+        </ul>
+        <div class="highlight">
+          💡 Contact Form 7 has built-in accessibility features
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🎬</span>Video/Audio Accessibility</h3>
+        <ul>
+          <li><strong>Captions:</strong> Add subtitles for all videos (YouTube auto-captions)</li>
+          <li><strong>Transcripts:</strong> Provide text version below video</li>
+          <li><strong>Audio description:</strong> Describe visual-only content</li>
+          <li><strong>Controls:</strong> Pause, volume, fullscreen must be keyboard accessible</li>
+          <li><strong>Autoplay:</strong> Avoid or provide pause button</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔍</span>Accessibility Testing Tools</h3>
+        <p><span class="badge">Browser</span> WAVE (Chrome extension), Axe DevTools</p>
+        <p><span class="badge">Online</span> WebAIM, accessiBe Checker</p>
+        <p><span class="badge">Plugin</span> WP Accessibility, One Click Accessibility</p>
+        <ul>
+          <li>Run automated tests first</li>
+          <li>Manual keyboard testing essential</li>
+          <li>Test with actual screen reader</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Legal/GDPR Section -->
+    <div id="legal" class="section">
+      <div class="card">
+        <h3><span class="icon">🍪</span>Cookie Consent Banners</h3>
+        <p><strong>Required by GDPR (EU) & Data Privacy Act (PH)</strong></p>
+        <ul>
+          <li><strong>Plugins:</strong> Cookie Notice, Complianz, CookieYes</li>
+          <li>Display before collecting cookies</li>
+          <li>Allow opt-out/opt-in choices</li>
+          <li>List cookie types & purposes</li>
+          <li>Link to privacy policy</li>
+        </ul>
+        <div class="highlight">
+          ⚠️ <strong>Required if:</strong> Using analytics, ads, or any tracking scripts
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🔒</span>GDPR Compliance Checklist</h3>
+        <ul>
+          <li><strong>✓ Privacy Policy:</strong> Detail data collection & usage</li>
+          <li><strong>✓ Cookie consent:</strong> Get permission before tracking</li>
+          <li><strong>✓ Data access:</strong> Let users request their data</li>
+          <li><strong>✓ Right to deletion:</strong> Allow data removal requests</li>
+          <li><strong>✓ Data portability:</strong> Export user data if requested</li>
+          <li><strong>✓ Data breach notification:</strong> Inform within 72 hours</li>
+          <li><strong>✓ SSL certificate:</strong> Encrypt data transmission</li>
+        </ul>
+        <p><strong>Plugin:</strong> GDPR Cookie Consent handles most requirements</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📄</span>Terms of Service Template</h3>
+        <p><strong>Essential sections:</strong></p>
+        <ul>
+          <li><strong>Introduction:</strong> Who you are, what service you provide</li>
+          <li><strong>User obligations:</strong> Rules for using your site</li>
+          <li><strong>Intellectual property:</strong> Content ownership rights</li>
+          <li><strong>Liability limitations:</strong> What you're not responsible for</li>
+          <li><strong>Refund policy:</strong> Return/refund conditions</li>
+          <li><strong>Governing law:</strong> Jurisdiction (e.g., Philippines)</li>
+        </ul>
+        <p><strong>Generator:</strong> TermsFeed, Termly (free templates)</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">⚠️</span>Disclaimer Pages</h3>
+        <p><strong>Types of disclaimers:</strong></p>
+        <ul>
+          <li><strong>General:</strong> "Information is for educational purposes only"</li>
+          <li><strong>Medical:</strong> "Not professional medical advice"</li>
+          <li><strong>Financial:</strong> "Not investment advice"</li>
+          <li><strong>Legal:</strong> "Not legal counsel"</li>
+          <li><strong>Affiliate:</strong> "May earn commission from links"</li>
+          <li><strong>Testimonials:</strong> "Results may vary"</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">©</span>Copyright Protection</h3>
+        <ul>
+          <li><strong>Auto-protect:</strong> Copyright exists upon creation</li>
+          <li><strong>Display:</strong> © 2026 Your Name/Business. All Rights Reserved.</li>
+          <li><strong>Watermark:</strong> Images with logo/signature</li>
+          <li><strong>Disable right-click:</strong> WP Content Copy Protection plugin</li>
+          <li><strong>RSS protection:</strong> Limit feed to excerpts only</li>
+          <li><strong>Monitor:</strong> Copyscape alerts for stolen content</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📧</span>DMCA Takedown Process</h3>
+        <p><strong>If someone steals your content:</strong></p>
+        <ul>
+          <li><strong>Step 1:</strong> Screenshot/document the infringement</li>
+          <li><strong>Step 2:</strong> Contact site owner directly first</li>
+          <li><strong>Step 3:</strong> If ignored, find hosting provider (WHOIS lookup)</li>
+          <li><strong>Step 4:</strong> Send DMCA notice to host/registrar</li>
+          <li><strong>Step 5:</strong> File with Google DMCA (removes from search)</li>
+        </ul>
+        <p><strong>DMCA notice must include:</strong> Your info, infringing URL, original URL, signature</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">🇵🇭</span>PH Data Privacy Act 2012</h3>
+        <ul>
+          <li><strong>Applies to:</strong> All PH businesses collecting personal data</li>
+          <li><strong>Personal data:</strong> Name, email, phone, address, IP address</li>
+          <li><strong>Consent required:</strong> Explicit permission before collecting</li>
+          <li><strong>Secure storage:</strong> Protect against breaches</li>
+          <li><strong>Data breach:</strong> Report to NPC within 72 hours</li>
+          <li><strong>Rights:</strong> Access, correction, deletion, data portability</li>
+        </ul>
+        <div class="highlight">
+          ⚠️ <strong>Non-compliance:</strong> Fines up to ₱5 million + imprisonment
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon">📜</span>Required Legal Pages</h3>
+        <p><strong>Must-have for all sites:</strong></p>
+        <ul>
+          <li><strong>Privacy Policy:</strong> How you collect/use data</li>
+          <li><strong>Terms & Conditions:</strong> Rules for using your site</li>
+          <li><strong>Cookie Policy:</strong> What cookies you use & why</li>
+          <li><strong>Contact Page:</strong> How to reach you</li>
+        </ul>
+        <p><strong>eCommerce adds:</strong></p>
+        <ul>
+          <li><strong>Refund/Return Policy</strong></li>
+          <li><strong>Shipping Policy</strong></li>
+          <li><strong>Terms of Sale</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    WordPress Essentials Guide 2026 - Filipino Edition
+  </div>
+</div>
+
+<script>
+function showSection(sectionId) {
+  const sections = document.querySelectorAll('.section');
+  const tabs = document.querySelectorAll('.tab');
+  
+  sections.forEach(section => section.classList.remove('active'));
+  tabs.forEach(tab => tab.classList.remove('active'));
+  
+  document.getElementById(sectionId).classList.add('active');
+  event.target.classList.add('active');
+  
+  document.querySelector('.content').scrollTop = 0;
+}
+</script>
+
+</body>
+</html>
